@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Generation History</h1>
+{% if not history %}
+    <p>You haven't generated any faces yet. Head over to the <a href="/">Home</a> page to start!</p>
+{% endif %}
+
+<div class="history-container">
+    {% for item in history %}
+    <div class="history-card">
+        <img src="{{ item.generated_url }}" alt="Generated 3D Face" class="img-preview">
+        <p><b>Sketch:</b> {{ item.sketch_name }}</p>
+        <p><b>Generated On:</b> {{ item.timestamp }}</p>
+
+        <a href="/download/{{ item.id }}" class="btn">Download</a>
+        <a href="/delete/{{ item.id }}" class="btn danger">Delete</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

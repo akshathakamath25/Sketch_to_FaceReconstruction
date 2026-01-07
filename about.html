@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+.about-page h1 { font-size: 2.8rem; margin-bottom: 2rem; }
+.about-page h2 { font-size: 2rem; margin: 2.5rem 0 1.2rem 0; }
+.about-page p, .about-page li { font-size: 1.3rem; line-height: 1.7; }
+.about-page strong { color: #2c5aa0; font-size: 1.4rem; }
+.about-page ul li, .about-page ol li { margin-bottom: 1rem; }
+</style>
+
+<div class="about-page">
+    <h1>🎨 Sketch to Face Generator</h1>
+
+    <section class="about-intro">
+        <p style="font-size: 1.4rem;">
+            Turn your simple sketch into a beautiful, colorful face photo! 
+            Our AI makes it super easy - just draw and click.
+        </p>
+        <a href="/" class="btn" style="font-size: 1.3rem; padding: 1rem 2rem;">Start Now →</a>
+    </section>
+
+    <div class="about-grid">
+        <section>
+            <h2>🎯 What It Does</h2>
+            <ul>
+                <li>Makes realistic color faces from black & white sketches</li>
+                <li>Works for police sketches, artists, and fun!</li>
+                <li>Super fast - ready in seconds</li>
+                <li>Easy web app - no software needed</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>✨ Why It's Awesome</h2>
+            <ul>
+                <li><strong>Lightning Fast:</strong> See results instantly</li>
+                <li><strong>Works Great:</strong> Even rough sketches look amazing</li>
+                <li><strong>Super Simple:</strong> Just upload and download</li>
+                <li><strong>Private:</strong> Your sketches stay safe</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>🔧 How It Works</h2>
+            <ol style="font-size: 1.25rem;">
+                <li>Your sketch goes into our smart AI brain</li>
+                <li>AI adds colors, skin, eyes, hair automatically</li>
+                <li>Beautiful face photo appears in seconds!</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>🚀 Coming Soon</h2>
+            <ul>
+                <li>3D faces you can rotate</li>
+                <li>Different art styles (cartoon, realistic, etc.)</li>
+                <li>Describe face in words → get sketch → get photo</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+{% endblock %}

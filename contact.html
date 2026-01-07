@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Contact Our Development Team</h1>
+
+<div class="contact-info">
+    <h2>Get in Touch</h2>
+    <p>We welcome feedback, collaboration inquiries, and technical support requests.</p>
+</div>
+
+<div class="form-container">
+    <form action="/contact" method="POST">
+        <input name="name" type="text" placeholder="Your Name" required>
+        <input name="email" type="email" placeholder="Your Email Address" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn primary w-100" type="submit">Send Message</button>
+    </form>
+</div>
+
+<div class="contact-info">
+    <h3>Connect with Us</h3>
+    <div class="social-links">
+        <a href="#" target="_blank">🐦</a> <a href="#" target="_blank">🔗</a> </div>
+</div>
+
+{% endblock %}

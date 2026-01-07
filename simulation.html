@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block content %}
+
+{% if session and session['user'] %}
+    <h1>Simulation Generator</h1>
+    <h2>Direct Connection to AI Backend</h2>
+
+    <div class="upload-box">
+        <label>Upload Sketch Image (Line Drawing Recommended)</label>
+        <input id="sim_upload" type="file" accept="image/*" onchange="simUploadImage()">
+
+        <p id="sim_status" style="color: var(--text-color-dark)">Ready to generate.</p>
+
+        <div class="img-row">
+            <div>
+                <h3>Sketch Preview</h3>
+                <img id="sim_prev" class="img-preview" src="" alt="Sketch Preview" />
+            </div>
+
+            <div>
+                <h3>Generated 3D Face</h3>
+                <img id="sim_out" class="img-preview" src="" alt="Generated Output" />
+                <a id="sim_download-btn" href="#" class="btn primary" style="display:none; margin-top: 20px;">Download Generated Face</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    async function simUploadImage() {
+        const file = document.getElementById('sim_upload').files[0];
+        const preview = document.getElementById('sim_prev');
+        const output = document.getElementById('sim_out');
+        const status = document.getElementById('sim_status');
+        const downloadBtn = document.getElementById('sim_download-btn');
+
+        if (!file) return;
+
+        preview.src = URL.createObjectURL(file);
+        output.src = ""; 
+        output.style.filter = 'none'; 
+        downloadBtn.style.display = 'none'; 
+        
+        status.innerText = "Generating... Please wait, connecting to model...";
+        status.style.color = '#FF5722'; 
+
+        const formData = new FormData();
+        formData.append("sketch", file);
+
+        try {
+            const res = await fetch("/generate", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+            
+            if (data.image) {
+                output.src = "data:image/png;base64," + data.image;
+            }
+
+            if (data.error) {
+                status.innerText = "Error: " + data.error;
+                status.style.color = '#E91E63'; 
+                
+                if (data.output_filename) {
+                    downloadBtn.href = "/download/" + data.output_filename;
+                    downloadBtn.style.display = 'inline-block';
+                }
+                return;
+            }
+
+            status.innerText = "Generation completed! Download your result.";
+            status.style.color = '#4CAF50'; 
+
+            downloadBtn.href = "/download/" + data.output_filename;
+            downloadBtn.style.display = 'inline-block';
+
+        }
+        catch (err) {
+            status.innerText = "Error communicating with backend.";
+            status.style.color = '#E91E63';
+            console.error(err);
+        }
+    }
+    </script>
+{% else %}
+    <div class="form-container">
+        <h2>Access Denied</h2>
+        <p>You must be logged in to use the simulation/generator feature.</p>
+        <a href="/" class="btn primary w-100">Go to Login</a>
+    </div>
+{% endif %}
+
+{% endblock %}

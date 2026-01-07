@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Sketch to 3D Face Generator" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">sketch->Face</div>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/manual">Manual</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/simulation">Simulation</a></li>
+        <li><a href="/contact">Contact</a></li>
+        {% if session and session['user'] %}
+        <li><a href="/logout">Logout ({{ session['user'] }})</a></li>
+        {% else %}
+        <li><a href="/register" class="btn">Register</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <p>© 2025 Sketch to Face Generator</p>
+</footer>
+
+</body>
+</html>

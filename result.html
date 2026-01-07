@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="result-box">
+    <h1>Generation Complete! 🎉</h1>
+    <p class="flash-message success" style="color:white; font-size:1.1rem; background-color: var(--success-color);">
+        Your face has been successfully created.
+    </p>
+
+    {% if image_data %}
+        <img src="data:image/png;base64,{{ image_data }}" alt="Generated 3D Face" class="img-preview">
+    {% endif %}
+
+    <p>The image below is your final result.</p>
+    
+    {% if output_filename %}
+        <a href="/download/{{ output_filename }}" class="btn primary">
+            Download High Resolution Image
+        </a>
+    {% endif %}
+
+    <a href="/" class="btn" style="margin-left: 15px;">
+        Generate Another Sketch
+    </a>
+</div>
+
+{% endblock %}

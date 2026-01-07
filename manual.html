@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+.manual-content h1 { font-size: 2.5rem; margin-bottom: 2rem; }
+.manual-content h2 { font-size: 1.8rem; margin: 2rem 0 1rem 0; }
+.manual-content p, .manual-content li { font-size: 1.2rem; line-height: 1.6; }
+.manual-content ol li, .manual-content ul li { margin-bottom: 1rem; }
+.manual-content strong { color: #2c5aa0; }
+</style>
+
+<div class="manual-content">
+    <h1>🖌 How to Use - Super Simple!</h1>
+
+    <section class="about-intro">
+        <p style="font-size: 1.3rem;">
+            Turn your sketch into a colorful face in 3 easy steps! No skills needed.
+        </p>
+    </section>
+
+    <div class="about-grid" style="grid-template-columns: 1fr;">
+        <section>
+            <h2>📱 Step 1: Login</h2>
+            <ol style="font-size: 1.2rem;">
+                <li>Go to <a href="/">Home</a> page</li>
+                <li>Login or <a href="/register">Register</a> (takes 10 seconds)</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>✏ Step 2: Upload Sketch</h2>
+            <ol start="3" style="font-size: 1.2rem;">
+                <li>Click "Choose File" on Home page</li>
+                <li>Pick your sketch (JPG or PNG)</li>
+                <li>Click "Generate Face"</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>🎨 Step 3: Get Your Face!</h2>
+            <ol start="6" style="font-size: 1.2rem;">
+                <li>Wait 5-10 seconds ("Generating..." shows)</li>
+                <li>Beautiful color face appears instantly!</li>
+                <li>Click "Download" to save</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>💡 Quick Tips</h2>
+            <ul style="font-size: 1.2rem;">
+                <li>Draw clear face outline (eyes, nose, mouth)</li>
+                <li>Black lines on white background work best</li>
+                <li>Simple sketches = amazing results</li>
+                <li>Any problems? <a href="/contact">Contact us</a></li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+{% endblock %}
